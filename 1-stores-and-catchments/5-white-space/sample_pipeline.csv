@@ -1,0 +1,26 @@
+area,state,metro,lat,lon,residents,workers,drivers,total,competitors_inside,section
+"Brooklyn, NY",NY,"New York-Newark-Jersey City, NY-NJ",40.5942,-73.9818,155387,11897,12144,179428,5,150k+
+"Honolulu, HI",HI,"Urban Honolulu, HI",21.2801,-157.7946,81448,15714,76712,173874,4,150k+
+"Escondido, CA",CA,"San Diego-Chula Vista-Carlsbad, CA",33.0756,-117.0688,20297,3651,147616,171564,3,150k+
+"Lakewood, NJ",NJ,"New York-Newark-Jersey City, NY-NJ",40.0735,-74.1684,29134,13232,114413,156779,6,150k+
+"Quincy, MA",MA,"Boston-Cambridge-Newton, MA-NH",42.2562,-71.0361,55936,21938,75666,153540,4,150k+
+"Akron, OH",OH,"Akron, OH",41.056,-81.5221,47475,16160,84746,148381,5,120k-150k
+"Bohemia, NY",NY,"New York-Newark-Jersey City, NY-NJ",40.7622,-73.1196,35390,10338,102270,147998,3,120k-150k
+"Philadelphia, PA",PA,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",39.9302,-75.1642,114492,10774,20848,146114,4,120k-150k
+"Chattanooga, TN",TN,"Chattanooga, TN-GA",35.0251,-85.3048,31361,27885,85401,144647,6,120k-150k
+"Chester, PA",PA,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",39.868,-75.3516,35804,6910,97052,139766,4,120k-150k
+"Fairburn, GA",GA,"Atlanta-Sandy Springs-Roswell, GA",33.5475,-84.5779,32044,5286,100979,138309,7,120k-150k
+"Dresher, PA",PA,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",40.1322,-75.1623,39937,14179,79013,133129,4,120k-150k
+"Springfield, MA",MA,"Springfield, MA",42.0948,-72.578,68974,23330,40817,133121,6,120k-150k
+"Rocky Hill, CT",CT,"Hartford-West Hartford-East Hartford, CT",41.6438,-72.6653,24959,7266,98282,130507,5,120k-150k
+"Somerville, NJ",NJ,"New York-Newark-Jersey City, NY-NJ",40.5755,-74.6082,43467,17469,69334,130270,5,120k-150k
+"Bensalem, PA",PA,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",40.1398,-74.9555,36321,9244,84531,130096,2,120k-150k
+"Saint Petersburg, FL",FL,"Tampa-St. Petersburg-Clearwater, FL",27.8532,-82.6623,40551,13494,76042,130087,7,120k-150k
+"Monroe, OH",OH,"Cincinnati, OH-KY-IN",39.4201,-84.3411,29063,4729,95950,129742,2,120k-150k
+"Woburn, MA",MA,"Boston-Cambridge-Newton, MA-NH",42.5008,-71.1697,17874,19667,89836,127377,4,120k-150k
+"Detroit, MI",MI,"Detroit-Warren-Dearborn, MI",42.3878,-83.1561,65615,1850,59195,126660,18,120k-150k
+"Norfolk, VA",VA,"Virginia Beach-Chesapeake-Norfolk, VA-NC",36.8476,-76.2617,24203,5525,93099,122827,6,120k-150k
+"Atlanta, GA",GA,"Atlanta-Sandy Springs-Roswell, GA",33.7383,-84.4355,37406,4145,78661,120212,11,120k-150k
+"Charleston, SC",SC,"Charleston-North Charleston, SC",32.7816,-79.9604,28978,24464,60896,114338,6,50k-120k
+"Bend, OR",OR,"Bend, OR",44.0712,-121.3012,50214,15090,48911,114215,5,50k-120k
+"Bedford, OH",OH,"Akron, OH",41.3566,-81.5217,18864,3777,91499,114140,0,50k-120k

@@ -1,0 +1,7 @@
+store_number,city,state,quarter,capture_date,source,channel,item,price
+3,Garland,TX,2026Q4,2026-11-14,wingstop_live,carryout,10 Boneless Wings,11.69
+3,Garland,TX,2026Q4,2026-11-14,wingstop_live,carryout,10 Classic Wings,12.89
+3,Garland,TX,2026Q4,2026-11-14,wingstop_live,carryout,20 Classic Wings,24.69
+6,San Antonio,TX,2026Q4,2026-11-14,wingstop_live,carryout,10 Boneless Wings,11.99
+6,San Antonio,TX,2026Q4,2026-11-14,wingstop_live,carryout,10 Classic Wings,13.79
+6,San Antonio,TX,2026Q4,2026-11-14,wingstop_live,carryout,20 Classic Wings,25.29

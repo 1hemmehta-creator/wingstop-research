@@ -1,0 +1,12 @@
+curl_cffi
+duckdb
+h3
+numpy
+openpyxl
+pandas
+pyarrow
+pymupdf
+pyshp
+pyyaml
+scipy
+shapely

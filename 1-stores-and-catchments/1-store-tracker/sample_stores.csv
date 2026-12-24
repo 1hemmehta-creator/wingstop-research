@@ -1,0 +1,14 @@
+country,store_number,name,city,region,lat,lon,status,open_date
+United States,10024,Wingstop Plymouth N Michigan St,Plymouth,IN,41.358972,-86.312893,Coming soon,2026-12-23
+United States,3399,Wingstop Powder Springs Brownsville Road,Powder Springs,GA,33.846639,-84.698956,Coming soon,2026-12-21
+United States,3478,Wingstop Berea Brenwood St,Berea,KY,37.568213,-84.31276,Coming soon,2026-12-21
+United States,3481,Wingstop Oxford Plaza Ln,Oxford,AL,33.600623,-85.835089,Coming soon,2026-12-21
+United States,3486,Wingstop West Memphis West Service Road,West Memphis,AR,35.167151,-90.199264,Coming soon,2026-12-21
+United States,3510,Wingstop Piqua E Ash Street,Piqua,OH,40.15059,-84.21421,Coming soon,2026-12-21
+United States,3370,Wingstop Wayne State Rt 23 North,Wayne,NJ,40.934691,-74.26822,Newly opened,2026-12-20
+United States,3526,Wingstop Goodlettsville Northcreek Blvd,Goodlettsville,TN,36.326411,-86.69886,Newly opened,2026-12-19
+United States,10087,Wingstop Claremore S Lynn Riggs Blvd,Claremore,OK,36.299938,-95.625524,Newly opened,2026-12-16
+United States,3328,Wingstop Cottage Grove E Point Douglas Rd S,Cottage Grove,MN,44.8167729,-92.93167841,Newly opened,2026-12-16
+United Kingdom,10200,Wingstop Walton-on-Thames,Walton-on-Thames,,51.38453215374147,-0.4204252673913592,Available,2026-12-11
+Canada,2190,Wingstop - Toronto Bloor W,Toronto,ON,43.6513772,-79.4761671,Available,
+Mexico,,WINGSTOP ALFONSO LASTRAS,San Luis Potosí,San Luis Potosí,22.1385449,-100.9532533,Listed,

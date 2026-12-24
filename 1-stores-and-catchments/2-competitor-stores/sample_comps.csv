@@ -1,0 +1,12 @@
+brand,store_id,name,address,city,state,zip,lat,lon,status,open_date,projected_open_date,first_seen,source,fetch_status
+Chick-fil-A,01794,Alabaster,125 Colonial Promenade Pkwy,Alabaster,AL,35007,33.2298709,-86.8036416,Open,2005-10-27,,2026-12-04,locator.chick-fil-a.com.yext-cdn.com/search (Yext feed),live
+KFC,J118022,KFC,3922 San Jeronimo Street,Anchorage,AK,99508,61.211317664897706,-149.807614781003,Open,,,2026-12-04,locations.kfc.com/search (Yext feed; one id per address),live
+Popeyes,12601,"Memorial Dr Near Rays Rd, Stone Mountain, GA",,,,,0,0,Projected,,,2026-12-04,czqk28jt.apicdn.sanity.io prod_plk_us allRestaurants,live
+Buffalo Wild Wings,933,"Anchorage, AK",3400 C Street,Anchorage,AK,99503,61.189054,-149.887313,Open,2012-03-08,,2026-12-04,api-idp.buffalowildwings.com /v1/locations/regions + /v1/locations/{id},live (on locator list; detail fields from first read)
+Buffalo Wild Wings GO,2002,"Buffalo Wild Wings GO - Auburn, AL",2111 S College St,Auburn,AL,36832,32.564249,-85.502536,Open,2026-05-26,2026-05-26,2026-12-04,api-idp.buffalowildwings.com /v1/locations/regions + /v1/locations/{id},live (on locator list; detail fields from first read)
+Zaxby's,00051,Zaxbys Chicken Fingers & Buffalo Wings,3211 Providence Drive (TEST LOCATION),Anchorage,AK,99508,58.11604,-135.44887,Open,,,2026-12-12,"cdn.yextapis.com/v2/accounts/me/entities (Zaxbys Yext, key from zaxbys.com/locations)",live
+Dave's Hot Chicken,1282,"Madison, AL - HWY 72",8135 Hwy 72 Ste C,Madison,AL,35758,34.7508244,-86.7544759,Open,2025-04-17,,2026-12-04,daveshotchicken.com/api/v2/locations; open date: maps.restaurants.daveshotchicken.com Rio SEO,live
+Chicken Salad Chick,352,"Albertville, AL",7080 US 431 N.,Albertville,AL,35950,34.27588,-86.20241,Open,,,2026-12-04,chickensaladchick.com/api/v2/locations,stale: carried from 2026-12-21 (fetch failed 2026-12-23)
+Krispy Krunchy Chicken,16998,Aliceville Express Shop,710 Memorial Parkway,Aliceville,AL,35442,33.12903015771552,-88.15972140244675,Open,,,2026-12-04,"cdn.yextapis.com search (kkc-locator, the locator's own Yext search)",live
+Church's Chicken,10255,"Church's Texas Chicken, Andalusia",1518 E. 3 Notch Street,Andalusia,AL,36420,31.31625033744478,-86.46270572525253,Open,,,2026-12-04,"cdn.yextapis.com search (react-locator, the locator's own Yext search)",live
+It's Just Wings,al/dothan/dothan-its-just-wings,Dothan-It's Just Wings,3083 Montgomery Highway,Dothan,AL,36303,31.25102,-85.427666,Listed,,,2026-12-04,locations.itsjustwings.com (brand locator city page),live (state count unchanged on locator)

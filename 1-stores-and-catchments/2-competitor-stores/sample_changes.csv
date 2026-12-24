@@ -1,0 +1,13 @@
+run_date,prev_snapshot,brand,change,store_id,name,address,city,state,zip,old,new
+2026-12-23,2026-12-21,Krispy Krunchy Chicken,closed or removed,42727,Gas Express #354,3991 Johnson Mill Blvd,Springdale,AR,72762,Open,
+2026-12-23,2026-12-21,Krispy Krunchy Chicken,closed or removed,23141,Natural Choice Ill,3320 Eastern Avenue,Baltimore,MD,21224,Open,
+2026-12-23,2026-12-21,Krispy Krunchy Chicken,closed or removed,326827,Tilton Food Mart,311 Main St,Tilton,NH,03276-5004,Open,
+2026-12-23,2026-12-21,Krispy Krunchy Chicken,status change,21423,Citgo-Hamilton,12803 Hamilton Avenue,Highland Park,MI,48203,Non-Compliant,Open
+2026-12-23,2026-12-21,Krispy Krunchy Chicken,status change,320320,Hages Market,37 Potomac St,Ridgeley,WV,26753,Open,Non-Compliant
+2026-12-23,2026-12-21,Krispy Krunchy Chicken,status change,240364,Chevron Food Mart,3200 High Falls Rd,Griffin,GA,30224,Non-Compliant,Open
+2026-12-23,2026-12-21,Krispy Krunchy Chicken,status change,419585,Xpress Gas & Truck Stop,30821 Hwy 99,Goshen,CA,93227,Open,Pending Debrand
+2026-12-23,2026-12-21,Krispy Krunchy Chicken,status change,340960,Route 66 Gas and Mart,101 W Foothill Blvd,Rialto,CA,92376-5045,Open,Non-Compliant
+2026-12-23,2026-12-21,Buffalo Wild Wings GO,status change,2063,"Buffalo Wild Wings GO - Warrenton, VA",488 Fletcher Dr,Warrenton,VA,20186,Coming soon (hidden on locator),Coming soon
+2026-12-23,2026-12-21,Buffalo Wild Wings GO,projected-open-date change,2063,"Buffalo Wild Wings GO - Warrenton, VA",488 Fletcher Dr,Warrenton,VA,20186,2026-12-30,2026-12-23
+2026-12-23,2026-12-21,Buffalo Wild Wings GO,status change,1964,"Buffalo Wild Wings GO - Chicago, IL - W Archer Ave",6905 West Archer Avenue,Chicago,IL,60638,Coming soon (hidden on locator),Coming soon
+2026-12-23,2026-12-21,Buffalo Wild Wings GO,status change,2021,"Buffalo Wild Wings GO - Hernando, MS",401 N. Getwell Rd,Hernando,MS,38632,Coming soon (hidden on locator),Coming soon

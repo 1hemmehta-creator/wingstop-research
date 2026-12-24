@@ -1,0 +1,93 @@
+# Every script reads this file. gap = seconds between two requests to that website.
+brand:
+  name: Wingstop
+  domestic_country: United States
+
+window:
+  start_quarter: "2021Q1"
+  floor_date: "2020-01-01"          # one year earlier, so the first quarter has a year to compare with
+
+hosts:
+  default:                          {gap: 3.0}
+  "www.doordash.com":               {gap: 3.5, if_refused: "Use the signed-in browser route in the README."}
+  "www.ubereats.com":               {gap: 2.3}
+  "www.google.com":                 {gap: 0.34}
+  "cards.web.commerce.state.mn.us": {gap: 8.0, if_refused: "Wait 20 minutes, or read the same document on the California registry."}
+  "arctic-shift.photon-reddit.com": {gap: 2.0}
+  "api.mapbox.com":                 {gap: 0.5, if_refused: "Check the token."}
+  "geo.dot.gov":                    {gap: 1.5}
+  "www.tiktok.com":                 {gap: 1.0}
+  "ecomm.wingstop.com":             {gap: 1.5}
+  "web.archive.org":                {gap: 30.0, if_refused: "Stop for the day. Retrying makes the block longer."}
+
+catchment:
+  minutes: 10
+  people_per_car: 1.52              # National Household Travel Survey 2022
+  near_home: 0.24741796009481787    # share of travel within 10 minutes of the driver's home, same survey
+  near_work: 0.06119718622550502    # and of the driver's workplace
+  income_share: 0.7335              # US households earning $25,000 to $200,000, 2024 American Community Survey
+  roadside_degrees: 0.008           # about half a mile
+
+whitespace:
+  floor: 20000                      # residents, workers and drivers together
+  overture_release: "2026-11-18.0"  # the version of the open map I used; they keep only recent ones online
+
+# how each chain's page address starts on DoorDash
+doordash_names:
+  Wingstop: wingstop
+  Buffalo Wild Wings: buffalo-wild-wings
+  Buffalo Wild Wings GO: buffalo-wild-wings
+  Chick-fil-A: chick-fil-a
+  Chicken Salad Chick: chicken-salad-chick
+  "Church's Chicken": churchs
+  "Dave's Hot Chicken": daves-hot-chicken
+  "It's Just Wings": its-just-wings
+  KFC: kfc
+  Krispy Krunchy Chicken: krispy-krunchy
+  Popeyes: popeyes
+  "Zaxby's": zaxbys
+
+# names to search in the Minnesota register of franchise documents
+fdd_names: [Wingstop, Popeyes, "Church's", "Dave's Hot Chicken", Buffalo Wild Wings, "Zaxby's", Chick-fil-A, KFC, Chicken Salad Chick, Krispy Krunchy]
+
+reddit:
+  search_word: wingstop
+  name_regex: '\bwing[\s\-]?stop'
+  own_subs: [wingstop, wingstopemployees, wingstopworkers]
+  other_subs: >-
+    doordash_drivers doordash DoorDashDrivers DoorDash_Dasher UberEATS UberEatsDrivers grubhub grubhubdrivers couriersofreddit
+    InstacartShoppers fastfood FastFoodWorkers fastfoodreview Wings chickenwings hotsauce spicy food FoodPorn StupidFood
+    shittyfoodporn badfoodporn foodquestions fastfoodhacks McDonalds tacobell ChickFilA PandaExpress Chipotle BuffaloWildWings KFC
+    popeyes Wendys BurgerKing Dominos pizza burgers KitchenConfidential Serverlife TalesFromYourServer antiwork tipping Frugal
+    povertyfinance inflation EatCheapAndHealthy budgetfood mildlyinfuriating mildlyinteresting Wellthatsucks assholedesign
+    Anticonsumption PublicFreakout TikTokCringe teenagers AmItheAsshole relationship_advice Advice AskReddit NoStupidQuestions
+    CasualConversation unpopularopinion Showerthoughts DoesAnybodyElse TooAfraidToAsk IWantToAskAnAmerican AskAnAmerican
+    BlackPeopleTwitter hiphopheads barstoolsports nfl nba fantasyfootball CFB CollegeBasketball MMA NFL_FreeAgency NBATalk sports
+    wallstreetbets stocks investing StockMarket ValueInvesting wallstreetbetsOGs thewallstreet Superstonk loseit caloriecount
+    1200isplenty CICO intermittentfasting keto gastricsleeve EatingDisorders EDAnonymous BingeEatingDisorder depressionmeals
+    GirlDinner GirlDinnerDiaries BoyDinnerDiaries Stuffers mukbang stonerfood Freefood thedealsguy WeightGainTalk airfryer cooking
+    recipes doughboys TheYouShow BabyBumps pics funny memes dankmemes Costco Dallas houston Austin sanantonio FortWorth chicago
+    LosAngeles sandiego phoenix vegas lasvegas Atlanta Charlotte nashville memphis NewOrleans Denver Seattle Portland Sacramento
+    bayarea orlando tampa Miami jacksonville Columbus Cleveland cincinnati Detroit indianapolis StLouis kansascity okc tulsa
+    Albuquerque ElPaso Tucson raleigh baltimore washingtondc philadelphia pittsburgh nyc newjersey boston Louisville Birmingham
+    Omaha SaltLakeCity Boise rva CorpusChristi Lubbock Arlington Plano Frisco McKinney Irving Garland Mesa Chandler Scottsdale
+    Fresno Bakersfield Riverside InlandEmpire Stockton Modesto LongBeach Oakland SanJose Spokane Tacoma Reno Henderson Laredo
+    Killeen Waco Amarillo Midland BatonRouge Shreveport Jackson Mobile Knoxville Chattanooga Greenville Columbia Charleston
+    Savannah Augusta Richmond Norfolk VirginiaBeach Durham Greensboro WinstonSalem Fayetteville Huntsville Montgomery LittleRock
+    Wichita Lincoln DesMoines Milwaukee Madison Minneapolis Toledo Akron Dayton Buffalo Rochester Syracuse Albany Hartford
+    Providence Worcester Springfield Newark JerseyCity Allentown Harrisburg Wilmington Lexington FortWayne GrandRapids Lansing
+    Flint AnnArbor Tallahassee HuntsvilleAlabama SiouxFalls london singapore orangecounty TriCitiesWA Boerne irvine FitTheWord
+    getagraph AlertVegas BrookeRaybouldSnark DoodleDots askTO AlignmentChartFills MaggieeatsssSnark kulineria MakeNewFriendsHere
+    Bellingham andomcomunitty KSmithTiktokMomDrama iiiiiiitttttttttttt OttawaFood Hoboken askanything funComunitty columbiasc
+    ColumbiYEAH just_feederism_things LondonFood EverHint Calgary feederism feedees4feeders alameda austinfood snarkingwhawtmawms
+    careerguidance PeterboroughUK circlejerkbflo EdwardsAFB AntiForsaken teenagers4real RedditGames TheTowerGame AskHouston
+    WeirdCareers NFLv2 BestofRedditorUpdates MesquiteTX nottheonion burbank labrats neoliberal 5sos canada Construction Preston
+    randomthings nfrpodcast answers cringereels VtuberUprising vancouverwa prediabetes AestheticWiki California DeadlockTheGame
+    Saving lancaster Music UKJobMarket FriendshipAdvice Lethbridge Bozeman 4tran4 michdiehlsnark ShortStocks Williamsport cats
+    TheFoodAndBevPost FoodPH vcu brighton SurveyExchange abusiverelationships StopEatingSeedOils gallbladders olympia WWE
+    NotFoolingAnybody blackgirls PurdueHousing OzBargainNew UKfood Cholesterol PVCs okfreakynikki Feedism TheGreatWallOfEats
+    fasting northernireland TrueOffMyChest BreakUps PhillyWiki AskMeAnythingIAnswer Charlottesville NYKnicks USC bloomington
+    loopdaddy AsiansGoneWild SeattleKraken almosthomeless denvernuggets AFCNorthMemeWar riseagainst CringePurgatory Temple AskUK
+    Destiny upstate_new_york rhegan777snark WesWatson Jaguars Cinemark DenverBroncos steelers ITookAPicturePH MeatyVaginas NASCAR
+    roosterteeth torontoraptors theJoeBuddenPodcast distantsocializing BruceDropEmOff MapPorn movies austincirclejerk gaming
+    nextfuckinglevel trashy CanaryWharfBets

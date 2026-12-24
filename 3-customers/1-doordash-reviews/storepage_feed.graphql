@@ -1,0 +1,1112 @@
+query storepageFeed($storeId: ID!, $menuId: ID, $isMerchantPreview: Boolean, $fulfillmentType: FulfillmentType, $cursor: String, $menuSurfaceArea: MenuSurfaceArea, $scheduledTime: String, $scheduledMinTimeUtc: String, $scheduledMaxTimeUtc: String, $entryPoint: StoreEntryPoint, $DMGroups: [DMGroup], $isGroupOrder: Boolean, $cartUuid: ID) {
+  storepageFeed(
+    storeId: $storeId
+    menuId: $menuId
+    isMerchantPreview: $isMerchantPreview
+    fulfillmentType: $fulfillmentType
+    cursor: $cursor
+    menuSurfaceArea: $menuSurfaceArea
+    scheduledTime: $scheduledTime
+    scheduledMinTimeUtc: $scheduledMinTimeUtc
+    scheduledMaxTimeUtc: $scheduledMaxTimeUtc
+    entryPoint: $entryPoint
+    DMGroups: $DMGroups
+    isGroupOrder: $isGroupOrder
+    cartUuid: $cartUuid
+  ) {
+    storeHeader {
+      id
+      name
+      description
+      timezone
+      priceRange
+      priceRangeDisplayString
+      offersDelivery
+      offersPickup
+      offersGroupOrder
+      offersCatering
+      offersPackageReturns
+      offersSameStoreCatering
+      offersScheduling
+      isConvenience
+      isDashpassPartner
+      isShippingOnly
+      showGiftEntry
+      photoCountText
+      scrollToCategoryId
+      maxOrderSize
+      additionalHeaderImages {
+        url
+        photoUuid
+      }
+      address {
+        lat
+        lng
+        city
+        state
+        street
+        displayAddress
+        cityLink
+        countryShortname
+      }
+      business {
+        id
+        name
+        link
+        differentialPricingEnabled
+      }
+      businessTags {
+        name
+        link
+      }
+      deliveryFeeLayout {
+        title
+        subtitle
+        isSurging
+        displayDeliveryFee
+        shouldUseDiscountedFee
+        pricingDisclosureInfo
+        shouldHideDeliveryFeeTooltip
+        discountedFeeLayout {
+          title
+          titleColor
+          subtitle
+          subtitleColor
+          strikethroughText
+          strikethroughTextColor
+          icon {
+            name
+            color
+            size
+          }
+        }
+        titleUpsellLayout {
+          title
+          titleColor
+          icon {
+            name
+            color
+            size
+          }
+        }
+      }
+      deliveryTimeLayout {
+        title
+        subtitle
+        tooltip {
+          title
+          description
+        }
+        titleStyle
+        titleColor
+        titleIcon {
+          name
+          color
+        }
+        applyTitleStyling
+        button {
+          ...ConfigurableButtonFragment
+        }
+      }
+      pickupTimeLayout {
+        title
+        subtitle
+        tooltip {
+          title
+          description
+        }
+        titleStyle
+        button {
+          ...ConfigurableButtonFragment
+        }
+      }
+      deliveryFeeTooltip {
+        title
+        description
+        additionalSections {
+          title
+          description
+          bulletDescriptions
+          attributedTitle {
+            title
+            subtitle
+            strikethroughText
+            logo
+          }
+        }
+      }
+      pricingNFeesLayouts {
+        title
+        subtitle
+        strikethroughText
+      }
+      storeTagsList {
+        type
+        name
+        custom
+      }
+      coverImgUrl
+      coverSquareImgUrl
+      businessHeaderImgUrl
+      ratings {
+        numRatings
+        numRatingsDisplayString
+        averageRating
+        isNewlyAdded
+      }
+      savelists {
+        id
+      }
+      distanceFromConsumer {
+        value
+        label
+      }
+      enableSwitchToPickup
+      asapStatus {
+        ...OperatingStatusFragment
+      }
+      asapPickupStatus {
+        ...OperatingStatusFragment
+      }
+      status {
+        delivery {
+          isAvailable
+          minutes
+          displayUnavailableStatus
+          unavailableReason
+          isTooFarFromConsumer
+          isStoreInactive
+        }
+        pickup {
+          isAvailable
+          minutes
+          displayUnavailableStatus
+          unavailableReason
+          isStoreInactive
+        }
+      }
+      asapMinutes
+      asapPickupMinutes
+      currency
+      storeBio
+      travelTime {
+        value
+        type
+      }
+      distanceBasedPricingLayout {
+        ...DistanceBasedPricingLayoutFragment
+      }
+      pickupFeeMessageLayout {
+        title
+        subtitle
+        iconUrl
+        actionUrl
+        tooltip {
+          title
+          description
+          buttons {
+            text
+            action
+          }
+          additionalSections {
+            title
+            description
+            bulletDescriptions
+            attributedTitle {
+              title
+              subtitle
+            }
+          }
+        }
+        logo
+      }
+      serviceFeeLayout {
+        ...ServiceFeeLayoutFragment
+      }
+      liquorLicenseLayout {
+        title
+        actionUrl
+      }
+      fulfillmentToggleLayout {
+        firstFulfillmentLayout {
+          subtitle
+        }
+        secondFulfillmentLayout {
+          subtitle
+        }
+      }
+      pricingDisclosureLayout {
+        ...PricingDisclosureLayoutFragment
+      }
+      benefitLayoutsList {
+        ...BenefitLayoutsListFragment
+      }
+      idealGroupSizeMessageLayout {
+        title
+        tooltip {
+          description
+        }
+      }
+      orderQualityMetadata {
+        idealGroupSize
+        highQualitySubtotalThreshold
+      }
+      shouldHighlightGroupOrderExperience
+      shouldDisplayGroupOrderEducation
+    }
+    footer {
+      ...StoreFooterFragment
+    }
+    mxInfo {
+      ...MxInfoFragment
+    }
+    banners {
+      pickup {
+        id
+        title
+        text
+      }
+      catering {
+        id
+        text
+      }
+      mpCatering {
+        id
+        title
+        text
+      }
+      demandGen {
+        id
+        title
+        text
+        modals {
+          type
+          modalKey
+          modalInfo {
+            title
+            description
+            buttonsList {
+              text
+              action
+            }
+            imageUrl
+            imageSubtitle
+          }
+        }
+      }
+      demandTest {
+        id
+        title
+        text
+        modals {
+          type
+          modalKey
+          modalInfo {
+            title
+            description
+            buttonsList {
+              text
+              action
+            }
+          }
+        }
+      }
+      shipAnywhere {
+        ...ShipAnywhereBannerFragment
+      }
+      dashpassGated {
+        id
+        title
+        text
+        version
+        backgroundColor
+        button {
+          text
+          type
+          metadata
+          backgroundColor
+          textWithIcon {
+            segments {
+              type
+              text {
+                displayString
+                textStyle
+                textColor
+              }
+              icon {
+                type
+                color
+              }
+            }
+          }
+        }
+        border {
+          borderWidth
+          borderRadius
+          borderColor
+        }
+        styledTitle {
+          displayString
+          textColor
+          textStyle
+          leadingIcon {
+            type
+            color
+          }
+        }
+        styledBodyText {
+          displayString
+          textColor
+          textStyle
+        }
+      }
+    }
+    carousels {
+      id
+      type
+      name
+      description
+      items {
+        id
+        name
+        description
+        displayPrice
+        displayStrikethroughPrice
+        imgUrl
+        dynamicLabelDisplayString
+        calloutDisplayString
+        ratingDisplayString
+        nextCursor
+        orderItemId
+        secondaryCallout {
+          text
+        }
+        dietaryTagsList {
+          type
+          abbreviatedTagDisplayString
+          fullTagDisplayString
+        }
+        reorderCartId
+        reorderUuid
+        unitAmount
+        currency
+        specialInstructions
+        quickAddContext {
+          ...QuickAddContextFragment
+        }
+        badges {
+          title
+          titleColor
+          backgroundColor
+          icon {
+            color
+            name
+            size
+          }
+          badge {
+            ...BadgeFragment
+          }
+        }
+      }
+    }
+    menuBook {
+      id
+      name
+      displayOpenHours
+      menuCategories {
+        id
+        name
+        numItems
+        next {
+          anchor
+          cursor
+        }
+      }
+      menuList {
+        id
+        name
+        displayOpenHours
+      }
+    }
+    itemLists {
+      id
+      name
+      description
+      callout {
+        ...MenuCalloutFragment
+      }
+      footer {
+        ...MenuCalloutFragment
+      }
+      items {
+        ...ItemListItemFragment
+      }
+      itemCategoryTabs {
+        id
+        name
+        items {
+          ...ItemListItemFragment
+        }
+      }
+      headerButton {
+        text
+        actionUrl
+      }
+    }
+    disclaimersList {
+      id
+      text
+    }
+    reviewPreview {
+      ...ReviewPreviewFragment
+    }
+    popupContent {
+      id
+      type
+      title
+      message
+      acceptButtonText
+      dismissButtonText
+      metadataList {
+        key
+        value
+      }
+      bulletCopyList
+      showOnce
+    }
+    legallyRequiredPopups {
+      id
+      type
+      title
+      message
+      acceptButtonText
+      dismissButtonText
+      dismissButtonPopup {
+        id
+        type
+        title
+        message
+        acceptButtonText
+        dismissButtonText
+      }
+      metadataList {
+        key
+        value
+      }
+      bulletCopyList
+      showOnce
+    }
+    cateringDetails {
+      ...CateringDetailsFragment
+    }
+    bundling {
+      ...BundlingFragment
+    }
+    experiments {
+      isLoggedOutStorePageEnabled
+      isSeoTrafficFloatingViewCart
+    }
+    welcomeBackModule {
+      data {
+        messageLayout {
+          title
+          titleColor
+          subtitle
+          subtitleColor
+          subtitleCallouts {
+            segments {
+              type
+              text {
+                displayString
+                textColor
+                textStyle
+              }
+              icon {
+                type
+                color
+              }
+            }
+          }
+        }
+        profileImage {
+          url
+        }
+      }
+    }
+  }
+}
+
+fragment QuickAddContextFragment on QuickAddContext {
+  isEligible
+  price {
+    currency
+    decimalPlaces
+    displayString
+    sign
+    symbol
+    unitAmount
+  }
+  nestedOptions
+  specialInstructions
+  defaultQuantity
+}
+
+fragment BundlingFragment on StoreBundlingContent {
+  mixAndMatchBanner {
+    ...BundlingMixAndMatchBannerFragment
+  }
+  siblingStoreMenuBooks {
+    ...BundlingSiblingMenuBookFragment
+  }
+  siblingStoreItemLists {
+    ...BundlingSiblingItemListFragment
+  }
+}
+
+fragment BundlingMixAndMatchBannerFragment on MixAndMatchBanner {
+  id
+  title
+  subtitle
+  stores {
+    id
+    name
+    imageUrl
+    anchor
+  }
+}
+
+fragment BundlingSiblingMenuBookFragment on MenuBook {
+  id
+  name
+  description
+  imageUrl
+  menuCategories {
+    id
+    name
+    numItems
+    next {
+      anchor
+      cursor
+    }
+  }
+}
+
+fragment BundlingSiblingItemListFragment on MenuPageItemList {
+  id
+  name
+  description
+  items {
+    id
+    name
+    description
+    displayPrice
+    imageUrl
+    dynamicLabelDisplayString
+    calloutDisplayString
+    logging
+    secondaryCallout {
+      logo
+      text
+    }
+    quickAddContext {
+      ...QuickAddContextFragment
+    }
+    dietaryTagsList {
+      type
+      abbreviatedTagDisplayString
+      fullTagDisplayString
+    }
+    nextCursor
+    ratingDisplayString
+    storeId
+    overrideNavigateUrl
+    displayStrikethroughPrice
+    servingSizeDisplayString
+    badges {
+      title
+      titleColor
+      backgroundColor
+      icon {
+        color
+        name
+        size
+      }
+      badge {
+        ...BadgeFragment
+      }
+    }
+    minLeadTime
+  }
+}
+
+fragment BadgeFragment on Badge {
+  isDashpass
+  type
+  text
+  backgroundColor
+  styleType
+  dlsTagSize
+  dlsTextStyle
+  dlsTagStyle
+  dlsTagType
+  placement
+  leadingIcon
+  leadingIconSize
+  trailingIcon
+  trailingIconSize
+  endTime
+  dlsTextColor
+  brandedDecorator {
+    prefixText
+    postfixText
+    postfixTextLeadingIcon
+  }
+  trailingText {
+    copy
+    dlsTextStyle
+    dlsTextColor
+  }
+  onClick
+  prismComponentThemeOverride
+}
+
+fragment OperatingStatusFragment on AsapStatus {
+  unavailableStatus
+  displayUnavailableStatus
+  unavailableReason
+  displayUnavailableReason {
+    title
+    subtitle
+  }
+  unavailableReasonStyling {
+    foregroundColor
+    backgroundColor
+  }
+  isAvailable
+  unavailableReasonKeysList
+  numMinutesUntilClose
+  operatingSummaryLayout {
+    title
+    titleColor
+    subtitle
+    subtitleColor
+    buttons {
+      ...ConfigurableButtonFragment
+    }
+  }
+}
+
+fragment ConfigurableButtonFragment on ConfigurableButton {
+  text
+  type
+  actionUrl
+  metadata
+  alignment
+}
+
+fragment ReviewPreviewFragment on ReviewPreview {
+  maxNumStars
+  consumerReviewData {
+    avgRating
+    numRatings
+    numRatingsDisplayString
+    insufficientRatings
+    numReviews
+    numReviewsDisplayString
+    consumerReviews {
+      consumerReviewUuid
+      reviewerDisplayName
+      starRating
+      reviewedAt
+      reviewText
+      markedUpReviewText
+      isVerified
+      experience
+      reviewSource
+      taggedItems {
+        id
+        name
+      }
+      items {
+        id
+        name
+      }
+      consumerReviewSource
+      reviewerData {
+        id
+        creatorProfileUri
+        displayName
+        description
+        profileImage {
+          url
+        }
+        isVerified
+        categoryHighlightTag
+      }
+      reviewPhotoDetails {
+        ...UgcPhotoDetailsFragment
+      }
+      photoCountDisplayString
+      ratingTag {
+        ratingIcon
+        ratingTitle
+      }
+    }
+    googleReviewData {
+      avgRating
+      numRatings
+      numRatingsDisplayString
+    }
+    starsRatingCount {
+      starsRating
+      ratingCount
+    }
+    themeMentions {
+      themeLabel
+      themeLabelDisplayString
+      themeMentionCount
+      themeSentiment
+    }
+  }
+}
+
+fragment UgcPhotoDetailsFragment on PhotoDetails {
+  title
+  subtitle
+  photoUuid
+  photoUrl
+  submissionTimeDisplayString
+  createdAt
+  reviewerData {
+    displayName
+    profileImage {
+      url
+    }
+  }
+  photoTaggedItems {
+    itemId
+    itemIdStr
+    itemName
+    price {
+      currency
+      displayString
+      decimalPlaces
+      unitAmount
+      sign
+      symbol
+    }
+    image {
+      url
+    }
+    categoryName
+  }
+}
+
+fragment MenuCalloutFragment on MessageLayout {
+  title
+  titleColor
+  subtitle
+  iconUrl
+  actionUrl
+  buttons {
+    text
+    type
+    actionUrl
+    metadata
+    alignment
+  }
+}
+
+fragment CateringDetailsFragment on CateringDetailsDM {
+  id
+  data {
+    orderTimeInAdvance {
+      title
+      subtitle
+    }
+    cancelOrderTimeInAdvance {
+      title
+      subtitle
+    }
+    deliveryFee {
+      title
+      subtitle
+    }
+    minOrderSize {
+      title
+      subtitle
+    }
+    header {
+      title
+      subtitle
+    }
+    schedulingBanner {
+      title
+      subtitle
+      buttons {
+        ...ConfigurableButtonFragment
+      }
+    }
+    siblingStoreInfo {
+      siblingStoreId
+      siblingStoreType
+    }
+    cateringMenuInfo {
+      defaultMenuId
+    }
+    orderTimeInAdvanceValue {
+      rawValue
+      unit
+      text
+    }
+    minOrderSizeValue {
+      rawValue
+      unit
+      text
+    }
+    modifyTimeInAdvanceValue {
+      rawValue
+      unit
+      text
+    }
+    asapMinutesEstimate
+    scheduledTime
+  }
+}
+
+fragment DistanceBasedPricingLayoutFragment on MessageLayout {
+  title
+  titleColor
+  subtitle
+  subtitleColor
+  iconUrl
+  actionUrl
+  strikethroughText
+  strikethroughTextColor
+  tooltip {
+    title
+    description
+    buttons {
+      text
+      action
+    }
+    image {
+      url
+      photoUuid
+    }
+    additionalSections {
+      attributedTitle {
+        title
+        titleColor
+        icon {
+          name
+          color
+          size
+        }
+      }
+    }
+  }
+  icon {
+    name
+    color
+    size
+  }
+  backgroundColor
+  badge {
+    text
+    type
+    backgroundColor
+    endTime
+    dlsTagStyle
+    dlsTagSize
+    dlsTagType
+  }
+}
+
+fragment PricingDisclosureLayoutFragment on MessageLayout {
+  title
+  subtitle
+  tooltip {
+    title
+    bulletDescriptions
+  }
+}
+
+fragment ServiceFeeLayoutFragment on MessageLayout {
+  title
+  subtitle
+  iconUrl
+  actionUrl
+  tooltip {
+    title
+    description
+    buttons {
+      text
+      action
+    }
+    banners {
+      title
+      titleLogo
+      description
+      buttons {
+        text
+        action
+      }
+    }
+  }
+}
+
+fragment ShipAnywhereBannerFragment on StoreBannerContent {
+  id
+  title
+  text
+  modals {
+    type
+    modalKey
+    modalInfo {
+      title
+      description
+      buttonsList {
+        text
+        action
+      }
+    }
+  }
+  popup {
+    title
+    dismissButtonText
+    bulletCopyList
+  }
+}
+
+fragment ItemListItemFragment on MenuPageItem {
+  id
+  name
+  description
+  displayPrice
+  displayStrikethroughPrice
+  logging
+  imageUrl
+  dietaryTagsList {
+    type
+    abbreviatedTagDisplayString
+    fullTagDisplayString
+  }
+  dynamicLabelDisplayString
+  calloutDisplayString
+  secondaryCallout {
+    logo
+    text
+  }
+  quickAddContext {
+    ...QuickAddContextFragment
+  }
+  nextCursor
+  ratingDisplayString
+  servingSizeDisplayString
+  storeId
+  overrideNavigateUrl
+  badges {
+    title
+    titleColor
+    backgroundColor
+    icon {
+      color
+      name
+      size
+    }
+    badge {
+      ...BadgeFragment
+    }
+  }
+  minLeadTime
+}
+
+fragment StoreFooterFragment on StoreFooterDm {
+  id
+  type
+  sortOrder
+  data {
+    dashpassPreviewFooter {
+      enabledMessage
+      disabledMessage
+    }
+  }
+  version
+}
+
+fragment MxInfoFragment on MxInfoData {
+  website
+  phoneno
+  address {
+    lat
+    lng
+    street
+    city
+    displayAddress
+    state
+    cityLink
+    countryShortname
+  }
+  operationInfo {
+    operationStatusInfo {
+      description
+      operationStatus
+    }
+    storeOperationHourInfo {
+      description
+      operationSchedule {
+        dayOfWeek
+        timeSlotList
+      }
+    }
+    doordashOperationHourInfo {
+      description
+      operationSchedule {
+        dayOfWeek
+        timeSlotList
+      }
+    }
+  }
+  dayOfWeek
+}
+
+fragment BenefitLayoutsListFragment on MessageLayout {
+  title
+  titleColor
+  subtitle
+  subtitleColor
+  iconUrl
+  actionUrl
+  tooltip {
+    title
+    description
+    buttons {
+      text
+      action
+    }
+    image {
+      url
+      photoUuid
+    }
+  }
+  icon {
+    name
+    color
+    size
+  }
+  backgroundColor
+  badge {
+    text
+    type
+    backgroundColor
+    endTime
+    dlsTagStyle
+    dlsTagSize
+    dlsTagType
+  }
+  buttons {
+    text
+    metadata
+  }
+}

@@ -1,0 +1,37 @@
+section,metric,value,unit,page
+20,franchised outlets at start,2154,count,77
+20,franchised opened,384,count,77
+20,franchised terminations,0,count,77
+20,franchised non-renewals,0,count,77
+20,franchised reacquired by franchisor,5,count,77
+20,franchised ceased operations,4,count,77
+20,franchised outlets at end,2529,count,77
+20,company-owned outlets at start,50,count,78
+20,company-owned opened,3,count,78
+20,company-owned reacquired from franchisees,5,count,78
+20,company-owned closed,1,count,78
+20,company-owned sold to franchisees,0,count,78
+20,company-owned outlets at end,57,count,78
+20,transfers,52,count,71
+20,Table 5 signed but not opened,56,count,79
+20,Table 5 projected new franchised outlets next year,378,count,79
+20,Table 5 projected new company-owned outlets next year,2,count,79
+20,franchisees who left the system (exhibit entries),61,count,273-275
+7,initial investment low,310400,USD,22
+7,initial investment high,1048500,USD,22
+7,initial investment midpoint (derived),679450,USD,22
+19,"Item 19 median net sales, all US units",1904215,USD,65
+19,"Item 19 units included, all",2171,count,65
+19,"Item 19 average net sales, franchised",2007626,USD,65
+19,Item 19 franchised units above franchised average,914,count,65
+19,Item 19 franchised % of units above franchised average,43,%,65
+19,"Item 19 median net sales, franchised",1890866,USD,65
+19,"Item 19 highest net sales, franchised",5042476,USD,65
+19,"Item 19 lowest net sales, franchised",584584,USD,65
+19,"Item 19 average net sales, company-owned",2496111,USD,65
+19,Item 19 company units above company average,26,count,65
+19,Item 19 company % of units above company average,47,%,65
+19,Item 19 franchised units excluded as opened in year,384,count,65
+19,Item 19 inclusion rule,"US restaurants open the entire measured fiscal year; excludes openings, temporary closures and permanent closures in the year",text,Item 19
+19,"Item 19 average net sales, all US units (franchised + company)",2020001,USD,65
+19,"Item 19 median net sales, company-owned",2411495,USD,66
