@@ -6,63 +6,69 @@ Whether the number of reviews can tell me how Wingstop's same-store sales are do
 
 ## Where it comes from
 
-The files saved by [DoorDash reviews](../1-doordash-reviews) and [Google reviews](../2-google-reviews), the two store lists, and the same-store sales in Wingstop's earnings releases, which are in `reported_same_store_sales.csv`.
+The files saved by [DoorDash reviews](../1-doordash-reviews) and [Google reviews](../2-google-reviews), and the same-store sales in Wingstop's earnings releases, which are in `reported_same_store_sales.csv`.
+
+`stores_doordash.csv` and `stores_google.csv` hold the state and opening date of every store I used. The DoorDash list has the dates from the store sheets in my model, because five of the chains show few or no opening dates on their websites.
 
 ## How the code works
 
-The plain count is no use. DoorDash itself grew so much that Wingstop's reviews rose even while its sales fell. So I compare Wingstop with its competitors in the same states:
+The plain count is no use, because DoorDash and Google themselves changed. On DoorDash, Wingstop's reviews kept rising through 2025 while its sales fell. So I compare Wingstop with its competitors in the same states:
 
-1. Only stores that were open at least 13 months before the start of the same quarter a year earlier.
-2. Wingstop's growth in reviews on that quarter, over the states where both sides have at least 20 reviews.
-3. The competitors' growth in the same states, with each state weighted by how many of Wingstop's own reviews come from it.
-4. The signal is how much faster or slower Wingstop grew than they did.
+1. Take out the promotions, on Google only. See below.
+2. Keep only stores that were open at least 13 months before the start of the same quarter a year earlier. A store with no known opening date is marked 1900-01-01 in the DoorDash list and counts as open throughout.
+3. Work out Wingstop's growth in reviews on that quarter, over the states where both sides have at least 20 reviews.
+4. Work out the competitors' growth in the same states, with each state weighted by how many of Wingstop's own reviews come from it.
+5. The signal is how much faster or slower Wingstop grew than they did.
 
-On DoorDash, reviews before the middle of 2022 are too few to compare with. So the first quarter is Q4 2022.
+**Google promotions.** From 2024 the five-star ratings of some stores suddenly jump. I read that as the store running a promotion for ratings, so its count says nothing about demand. The script takes a store out completely if its share of five-star ratings rose by 25 points or more over its own 2023 share, in any quarter from 2024 on. It does this for both sides, and it takes out 493 Wingstops and 743 competitors. No other store loses any of its ratings.
+
+Chick-fil-A also comes out on Google. Its number of ratings fell 65% in Q4 2024 and rose 132% a year later, which is too much to be demand.
+
+DoorDash needs neither step. Only someone who ordered can leave a review there, and the same promotion test finds no Wingstop at all.
 
 ## Run it
 
 ```
 python review_signal.py doordash
 python review_signal.py google
+python review_signal.py average
 ```
 
 ## What you get
 
-This is DoorDash, in percent, run on my saved reviews with this script. `sample_signal.csv` has every column.
+The signal in percent, next to what Wingstop reported. `sample_signal.csv` has the same table.
 
-| Quarter | Signal | Reported same-store sales |
+| Quarter | DoorDash | Google | Average | Reported same-store sales |
+|---|---|---|---|---|
+| Q4 2022 | 6.4 | 20.5 | 13.5 | 8.7 |
+| Q1 2023 | 9.2 | 18.6 | 13.9 | 20.1 |
+| Q2 2023 | 8.9 | 6.6 | 7.7 | 16.8 |
+| Q3 2023 | -14.7 | -3.8 | -9.2 | 15.3 |
+| Q4 2023 | 4.4 | 6.2 | 5.3 | 21.2 |
+| Q1 2024 | 15.9 | 15.4 | 15.6 | 21.6 |
+| Q2 2024 | 26.1 | 38.0 | 32.0 | 28.7 |
+| Q3 2024 | 12.6 | 42.3 | 27.5 | 20.9 |
+| Q4 2024 | -3.2 | 19.7 | 8.3 | 10.1 |
+| Q1 2025 | -2.8 | 7.0 | 2.1 | 0.5 |
+| Q2 2025 | -8.0 | -6.2 | -7.1 | -1.9 |
+| Q3 2025 | -5.9 | -16.1 | -11.0 | -5.6 |
+| Q4 2025 | -7.9 | -15.9 | -11.9 | -5.8 |
+| Q1 2026 | -19.9 | -23.5 | -21.7 | -8.7 |
+| Q2 2026 | -20.1 | -16.6 | -18.3 | -7.5 |
+| Q3 2026 | -21.8 | -16.1 | -18.9 | -5.4 |
+
+| Correlation with reported same-store sales | All 16 quarters | Without Q3 and Q4 2023 |
 |---|---|---|
-| Q4 2022 | 25.7 | 8.7 |
-| Q1 2023 | 20.8 | 20.1 |
-| Q2 2023 | 16.7 | 16.8 |
-| Q3 2023 | -12.1 | 15.3 |
-| Q4 2023 | 19.3 | 21.2 |
-| Q1 2024 | 21.5 | 21.6 |
-| Q2 2024 | 30.4 | 28.7 |
-| Q3 2024 | 14.6 | 20.9 |
-| Q4 2024 | -1.3 | 10.1 |
-| Q1 2025 | -1.3 | 0.5 |
-| Q2 2025 | -7.2 | -1.9 |
-| Q3 2025 | -4.8 | -5.6 |
-| Q4 2025 | -6.2 | -5.8 |
-| Q1 2026 | -18.0 | -8.7 |
-| Q2 2026 | -18.9 | -7.5 |
-| Q3 2026 | -20.8 | -5.4 |
+| DoorDash | 0.85 | 0.94 |
+| Google | 0.84 | 0.91 |
+| Average of the two | 0.87 | 0.95 |
 
-The two move together with a correlation of 0.84 over 16 quarters. Q3 2023 is the clear miss, and Q3 and Q4 2023 are both compared with the months in 2022 when DoorDash reviews jumped, so read those two with care.
+Q3 and Q4 2023 are shown separately because they are compared with the second half of 2022, when written reviews on DoorDash jumped. Before that there were very few, so the series starts in Q4 2022.
 
-**How far to trust it.** I tried more than one version, and the result depends on the choices:
+The steps on Google matter. With the promotion stores and Chick-fil-A left in, it is 0.58. On DoorDash, taking Chick-fil-A out gives 0.80.
 
-| Version | Correlation |
-|---|---|
-| DoorDash, the rules above | 0.84 |
-| DoorDash, and each store must also have had a review before the earlier quarter | 0.75 |
-| DoorDash, without Chick-fil-A among the competitors | 0.75 |
-| Google, all ratings, the same rules | 0.58 |
-| Google, without Chick-fil-A and without stores whose share of five-star ratings suddenly jumped, from Q3 2022 | 0.82 |
-
-So the direction holds in all of them, and the exact strength does not. It says that Wingstop is losing ground to its competitors on DoorDash. It is not a forecast of the reported number.
+I ran this script on my saved reviews. The correlations are the ones in my model, and no quarter differs from it by more than 0.3 points.
 
 ## Where it goes in the model
 
-DoorDash Reviews and DoorDash Graphs.
+DoorDash Reviews, which also has the Google rows and the average, and DoorDash Graphs.

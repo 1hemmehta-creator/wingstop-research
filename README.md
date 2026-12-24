@@ -28,7 +28,7 @@ I wrote it to explain the process, so it holds code and small samples. The full 
 | Page | Question | Where the data comes from | Sheet in the model |
 |---|---|---|---|
 | [DoorDash reviews](3-customers/1-doordash-reviews) | Are delivery orders growing? | Store pages and reviews on doordash.com | DoorDash Reviews |
-| [Google reviews](3-customers/2-google-reviews) | Do all visits say the same? | The review window on google.com | A check, not in the model |
+| [Google reviews](3-customers/2-google-reviews) | Do all visits say the same? | The review window on google.com | DoorDash Reviews, the Google rows |
 | [Reddit](3-customers/3-reddit) | What do customers and staff complain about? | Arctic Shift, a public archive | Reading, not in the model |
 | [Reviews against sales](3-customers/4-reviews-vs-sales) | Do reviews track reported same-store sales? | The two review files above | DoorDash Reviews |
 | [TikTok](3-customers/5-tiktok), [Instagram](3-customers/6-instagram), [Meta ads](3-customers/7-meta-ads) | Does the marketing still reach people? | Public video pages, and signed-in pages for the other two | Not in the model |

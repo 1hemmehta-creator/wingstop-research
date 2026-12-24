@@ -38,4 +38,4 @@ My own run used three of these readers side by side. This version uses one, whic
 
 ## Where it goes in the model
 
-It has no sheet in the model. I use it as a check on the DoorDash result in [Reviews against sales](../4-reviews-vs-sales).
+The Google rows of DoorDash Reviews. Some stores ran promotions to get more ratings, and [Reviews against sales](../4-reviews-vs-sales) takes those stores out first.
